@@ -2,14 +2,14 @@
   "name": "Tehilah EduFun — Where Learning Becomes an Adventure!",
   "short_name": "Tehilah EduFun",
   "description": "Interactive Nigerian & British curriculum learning world for children ages 3–10.",
-  "start_url": "/",
+  "start_url": "./",
   "display": "standalone",
   "background_color": "#FFFBF2",
   "theme_color": "#FF6B4A",
   "orientation": "any",
   "icons": [
     {
-      "src": "/images/tee-mascot.jpg",
+      "src": "./images/tee-mascot.jpg",
       "sizes": "512x512",
       "type": "image/jpeg",
       "purpose": "any"

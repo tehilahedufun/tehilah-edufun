@@ -11,6 +11,7 @@ import {
   Sparkles,
   Users,
 } from 'lucide-react';
+import teeMascotImg from '../../assets/tee-mascot.jpg';
 import { useApp } from '../../context/AppContext';
 import { AGE_BAND_INFO } from '../../data/curriculumMeta';
 import type { AgeBand } from '../../types/models';
@@ -95,7 +96,7 @@ export const WelcomeView: React.FC = () => {
             <div className="card-storybook rounded-[2rem] p-6 w-full max-w-md bg-white space-y-5">
               <div className="rounded-3xl overflow-hidden bg-[#FFFBF2] border-2 border-amber-200">
                 <img
-                  src="/images/tee-mascot.jpg"
+                  src={teeMascotImg}
                   alt="TEE, the original Tehilah EduFun mascot"
                   className="w-full h-72 object-cover"
                 />

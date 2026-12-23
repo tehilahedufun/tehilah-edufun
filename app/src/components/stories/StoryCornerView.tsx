@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { ArrowLeft, BookOpen, Pause, Play, RotateCcw, Sparkles } from 'lucide-react';
+import storyCornerImg from '../../assets/story-corner.jpg';
 import { useApp } from '../../context/AppContext';
 import { speechService } from '../../services/speechService';
 import type { LearningItem, StoryCategory } from '../../types/models';
@@ -265,7 +266,7 @@ export const StoryCornerView: React.FC = () => {
       {/* Illustrated Hero Banner */}
       <section className="relative rounded-3xl overflow-hidden border-2 border-amber-200 shadow-md">
         <img
-          src="/images/story-corner.jpg"
+          src={storyCornerImg}
           alt="Magical sunlit African baobab tree with friendly savanna animals gathered around a glowing storybook"
           className="w-full h-56 sm:h-72 object-cover"
         />

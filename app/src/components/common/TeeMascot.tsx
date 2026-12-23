@@ -1,5 +1,6 @@
 import React from 'react';
 import { Volume2 } from 'lucide-react';
+import teeMascotImg from '../../assets/tee-mascot.jpg';
 import { useApp } from '../../context/AppContext';
 
 export type TeeMood = 'welcome' | 'celebrate' | 'encourage' | 'thinking' | 'bedtime';
@@ -62,7 +63,7 @@ export const TeeMascot: React.FC<TeeMascotProps> = ({
           }`}
         >
           <img
-            src="/images/tee-mascot.jpg"
+            src={teeMascotImg}
             alt="TEE, the friendly Tehilah EduFun mascot holding a glowing star and storybook"
             className="w-full h-full object-cover"
           />

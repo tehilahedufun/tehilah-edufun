@@ -15,6 +15,7 @@ import {
   VolumeX,
   Wind,
 } from 'lucide-react';
+import teeMascotImg from '../../assets/tee-mascot.jpg';
 import { useApp } from '../../context/AppContext';
 import { AGE_BAND_INFO } from '../../data/curriculumMeta';
 import type { AppView } from '../../types/models';
@@ -76,7 +77,7 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
           >
             <div className="w-11 h-11 rounded-2xl overflow-hidden ring-2 ring-[#FFB703] shadow-sm shrink-0">
               <img
-                src="/images/tee-mascot.jpg"
+                src={teeMascotImg}
                 alt="Tehilah EduFun logo"
                 className="w-full h-full object-cover"
               />

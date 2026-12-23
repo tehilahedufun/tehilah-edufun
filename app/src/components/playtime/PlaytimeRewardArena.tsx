@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Car, Eraser, Palette, RefreshCw, Sparkles, Trophy } from 'lucide-react';
+import teeMascotImg from '../../assets/tee-mascot.jpg';
 import type { AgeBand } from '../../types/models';
 import { TeeMascot } from '../common/TeeMascot';
 
@@ -545,7 +546,7 @@ const TeeDressUpStudio: React.FC = () => {
           </div>
         )}
         <div className="w-36 h-36 rounded-3xl overflow-hidden ring-4 ring-white shadow-xl">
-          <img src="/images/tee-mascot.jpg" alt="TEE ready for dress-up" className="w-full h-full object-cover" />
+          <img src={teeMascotImg} alt="TEE ready for dress-up" className="w-full h-full object-cover" />
         </div>
         <div className="mt-3 inline-flex items-center gap-2 bg-white/95 text-slate-900 px-4 py-1.5 rounded-full text-sm font-extrabold shadow">
           <Sparkles className="w-4 h-4 text-amber-500" />
