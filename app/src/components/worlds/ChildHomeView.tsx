@@ -210,7 +210,8 @@ export const ChildHomeView: React.FC = () => {
             className="inline-flex items-center gap-1.5 text-sm font-extrabold text-amber-800 bg-amber-100 px-3.5 py-1.5 rounded-full hover:bg-amber-200 cursor-pointer"
           >
             <Trophy className="w-4 h-4" />
-            {activeChild.stars} Stars • {activeChild.unlockedBadgeIds.length} Badges
+            {activeChild.stars} {activeChild.stars === 1 ? 'Star' : 'Stars'} • {activeChild.unlockedBadgeIds.length}{' '}
+            {activeChild.unlockedBadgeIds.length === 1 ? 'Badge' : 'Badges'}
           </button>
         </div>
 

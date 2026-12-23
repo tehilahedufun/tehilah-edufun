@@ -1,9 +1,12 @@
 import '@testing-library/jest-dom/vitest';
 import { fireEvent, render, screen } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it } from 'vitest';
 import App from '../App';
 
 describe('Tehilah EduFun End-to-End UI Flows', () => {
+  beforeEach(() => {
+    localStorage.clear();
+  });
   it('renders Welcome page with brand tagline, 3 age worlds, and ₦6,000 + USD pricing', () => {
     render(<App />);
     expect(
@@ -52,5 +55,12 @@ describe('Tehilah EduFun End-to-End UI Flows', () => {
 
     fireEvent.click(screen.getByRole('button', { name: /Enter Teacher Studio \(Local Demo Owner\)/i }));
     expect(screen.getByText(/Tehilah EduFun Content Studio/i)).toBeInTheDocument();
+  });
+
+  it('signs in a demo parent smoothly into the Parent Dashboard without crashing', async () => {
+    render(<App />);
+    fireEvent.click(screen.getByRole('button', { name: /Parent Sign In \/ Register/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Sign In to Parent Hub/i }));
+    expect(await screen.findByText(/Your Child Profiles/i)).toBeInTheDocument();
   });
 });

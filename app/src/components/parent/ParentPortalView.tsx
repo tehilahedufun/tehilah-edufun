@@ -65,6 +65,32 @@ export const ParentPortalView: React.FC = () => {
   const voices = useMemo(() => speechService.getVoices(), []);
   const price = formatDualPrice();
 
+  const selectedChild = activeChild ?? childrenList[0];
+  const childRecords = useMemo(
+    () => (selectedChild ? records.filter((r) => r.childId === selectedChild.id) : []),
+    [records, selectedChild]
+  );
+
+  // Compute subject strengths and areas needing practice (always before conditional returns)
+  const subjectStats = useMemo(() => {
+    const map = new Map<string, { score: number; max: number; count: number }>();
+    childRecords.forEach((rec) => {
+      const cur = map.get(rec.subject) ?? { score: 0, max: 0, count: 0 };
+      cur.score += rec.score;
+      cur.max += Math.max(1, rec.maxScore);
+      cur.count += 1;
+      map.set(rec.subject, cur);
+    });
+    return Array.from(map.entries()).map(([subject, stat]) => ({
+      subject,
+      pct: Math.round((stat.score / stat.max) * 100),
+      count: stat.count,
+    }));
+  }, [childRecords]);
+
+  const strengths = subjectStats.filter((s) => s.pct >= 75);
+  const practiceAreas = subjectStats.filter((s) => s.pct < 75);
+
   const handleAuthSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setAuthError(null);
@@ -229,6 +255,17 @@ export const ParentPortalView: React.FC = () => {
             </button>
           </form>
 
+          <div className="pt-3 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-2">
+            <span className="text-xs font-bold text-slate-500">Are you the Tehilah EduFun Founder / Admin?</span>
+            <button
+              type="button"
+              onClick={() => navigate('teacher_studio')}
+              className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-indigo-800 px-3.5 py-2 text-xs font-extrabold cursor-pointer"
+            >
+              <Shield className="w-3.5 h-3.5" /> Open Teacher Studio (Owner) →
+            </button>
+          </div>
+
           <p className="text-xs text-slate-500 text-center">
             Privacy-first design: We only ask for a child’s nickname and age band — no public child profiles or chat.
           </p>
@@ -240,28 +277,6 @@ export const ParentPortalView: React.FC = () => {
   /* =========================================================================
    * PARENT DASHBOARD: CHILD PROFILES + PROGRESS INSIGHTS + ACCESSIBILITY
    * ========================================================================= */
-  const selectedChild = activeChild ?? childrenList[0];
-  const childRecords = selectedChild ? records.filter((r) => r.childId === selectedChild.id) : [];
-
-  // Compute subject strengths and areas needing practice
-  const subjectStats = useMemo(() => {
-    const map = new Map<string, { score: number; max: number; count: number }>();
-    childRecords.forEach((rec) => {
-      const cur = map.get(rec.subject) ?? { score: 0, max: 0, count: 0 };
-      cur.score += rec.score;
-      cur.max += Math.max(1, rec.maxScore);
-      cur.count += 1;
-      map.set(rec.subject, cur);
-    });
-    return Array.from(map.entries()).map(([subject, stat]) => ({
-      subject,
-      pct: Math.round((stat.score / stat.max) * 100),
-      count: stat.count,
-    }));
-  }, [childRecords]);
-
-  const strengths = subjectStats.filter((s) => s.pct >= 75);
-  const practiceAreas = subjectStats.filter((s) => s.pct < 75);
 
   const classOptions =
     curriculum === 'nigerian'

@@ -1,4 +1,5 @@
 import React from 'react';
+import { ErrorBoundary } from './components/common/ErrorBoundary';
 import { AppProvider, useApp } from './context/AppContext';
 import { AppShell } from './components/layout/AppShell';
 import { WelcomeView } from './components/welcome/WelcomeView';
@@ -50,11 +51,13 @@ const ActiveViewRouter: React.FC = () => {
 
 export function App() {
   return (
-    <AppProvider>
-      <AppShell>
-        <ActiveViewRouter />
-      </AppShell>
-    </AppProvider>
+    <ErrorBoundary>
+      <AppProvider>
+        <AppShell>
+          <ActiveViewRouter />
+        </AppShell>
+      </AppProvider>
+    </ErrorBoundary>
   );
 }
 

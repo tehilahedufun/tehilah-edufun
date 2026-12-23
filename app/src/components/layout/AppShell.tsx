@@ -157,6 +157,19 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
               <span className="hidden lg:inline">{prefs.reducedMotion ? 'Calm Motion' : 'Motion On'}</span>
             </button>
 
+            {/* Teacher Studio Owner Button — ONLY shown on non-child adult/landing pages, never in child navigation */}
+            {!isChildArea && (
+              <button
+                type="button"
+                onClick={() => navigate('teacher_studio')}
+                className="inline-flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs sm:text-sm font-bold border bg-indigo-50 text-indigo-800 border-indigo-200 hover:bg-indigo-100 transition cursor-pointer"
+                title="Private Owner-Only Teacher Studio"
+              >
+                <Shield className="w-4 h-4" />
+                <span>Teacher Studio</span>
+              </button>
+            )}
+
             {/* Parent / Grown-Ups Button */}
             <button
               type="button"
@@ -241,7 +254,7 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
             <button
               type="button"
               onClick={() => navigate('teacher_studio')}
-              className="inline-flex items-center gap-1 text-slate-500 hover:text-indigo-700 cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-indigo-800 px-3 py-1.5 cursor-pointer"
               title="Private Owner-Only Administrator Studio"
             >
               <Shield className="w-3.5 h-3.5" />
