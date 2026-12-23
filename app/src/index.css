@@ -1,0 +1,117 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --color-cream: #FFFBF2;
+    --color-sun: #FFB703;
+    --color-coral: #FF6B4A;
+    --color-teal: #0D9488;
+    --color-sky: #0284C7;
+    --color-indigo: #4F46E5;
+    --color-emerald: #10B981;
+    --color-berry: #EC4899;
+    --color-ink: #1E293B;
+    --color-muted: #475569;
+  }
+
+  body {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: 'Fredoka', 'Plus Jakarta Sans', system-ui, sans-serif;
+    letter-spacing: -0.01em;
+  }
+
+  .font-cursive {
+    font-family: 'Caveat', cursive;
+  }
+
+  :focus-visible {
+    outline: 3px solid #FF6B4A;
+    outline-offset: 3px;
+    border-radius: 10px;
+  }
+}
+
+/* Tactile playful 3D button press feel for children */
+.btn-playful {
+  transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 140ms ease;
+  box-shadow: 0 5px 0 rgba(15, 23, 42, 0.16);
+}
+.btn-playful:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 7px 0 rgba(15, 23, 42, 0.18);
+}
+.btn-playful:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 rgba(15, 23, 42, 0.16);
+}
+
+.card-storybook {
+  background: #FFFFFF;
+  border: 2px solid #F1E7D5;
+  box-shadow: 0 10px 28px -8px rgba(30, 41, 59, 0.09);
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 200ms ease, border-color 200ms ease;
+}
+.card-storybook:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 16px 34px -10px rgba(30, 41, 59, 0.14);
+}
+
+@keyframes gentle-float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-7px); }
+}
+
+@keyframes pop-in {
+  0% { opacity: 0; transform: scale(0.92) translateY(8px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes celebrate-bounce {
+  0%, 100% { transform: scale(1); }
+  40% { transform: scale(1.12) rotate(-3deg); }
+  70% { transform: scale(1.06) rotate(3deg); }
+}
+
+.animate-gentle-float {
+  animation: gentle-float 4.2s ease-in-out infinite;
+}
+
+.animate-pop-in {
+  animation: pop-in 260ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-celebrate {
+  animation: celebrate-bounce 600ms ease-in-out;
+}
+
+/* Honor system reduced-motion AND explicit user toggle */
+@media (prefers-reduced-motion: reduce) {
+  .animate-gentle-float,
+  .animate-pop-in,
+  .animate-celebrate,
+  .animate-bounce,
+  .animate-pulse {
+    animation: none !important;
+  }
+  .btn-playful,
+  .card-storybook {
+    transition: none !important;
+  }
+}
+
+html.reduced-motion .animate-gentle-float,
+html.reduced-motion .animate-pop-in,
+html.reduced-motion .animate-celebrate,
+html.reduced-motion .animate-bounce,
+html.reduced-motion .animate-pulse {
+  animation: none !important;
+}
+html.reduced-motion .btn-playful,
+html.reduced-motion .card-storybook {
+  transition: none !important;
+}
